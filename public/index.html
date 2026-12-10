@@ -3,239 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#edf5fb">
-    <title>AI旅行プランメーカー</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#171525">
+    <meta name="description" content="見た夢の言葉から一枚のイラストを作り、夢の記憶を小さな画集に残そう。">
+    <title>ゆめの栞 — 夢を絵にする日記</title>
+    <link rel="stylesheet" href="dream.css">
+    <script src="dream-app.js" defer></script>
 </head>
 <body>
-    <main class="container">
-        <header class="hero">
-            <div class="hero-copy-block">
-                <div class="brand-lockup">
-                    <span class="brand-mark" aria-hidden="true">✳</span>
-                    <span class="brand-name">TABINO <span>TRAVEL NOTES</span></span>
-                </div>
-                <p class="eyebrow">YOUR NEXT ADVENTURE</p>
-                <h1>旅のはじまりを、<br><span>あなたらしく。</span></h1>
-                <p class="hero-copy">行きたい場所と好きなことを教えてください。<br class="desktop-break">あなただけの旅の過ごし方を提案します。</p>
-            </div>
-            <figure class="hero-art" aria-hidden="true">
-                <svg viewBox="0 0 420 290" role="presentation" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-                            <stop stop-color="#b9e5ec" />
-                            <stop offset="1" stop-color="#a8b6e3" />
-                        </linearGradient>
-                    </defs>
-                    <rect width="420" height="290" rx="28" fill="url(#sky)" />
-                    <circle cx="302" cy="81" r="38" fill="#fff1c7" />
-                    <path d="M0 186 102 94l83 76 74-61 161 124v57H0z" fill="#8fc5ba" />
-                    <path d="m0 218 111-68 93 63 99-81 117 84v74H0z" fill="#547f8e" />
-                    <path d="M-8 256c82-54 127-42 193-6 58 31 116 27 242-44" fill="none" stroke="#e7f2d5" stroke-linecap="round" stroke-width="5" stroke-dasharray="2 13" />
-                    <path d="M0 270c92-34 153-18 218 2 68 21 135 1 202-31v49H0z" fill="#3c687c" opacity=".72" />
-                    <path d="M78 177c0-14 11-25 25-25s25 11 25 25" fill="none" stroke="#fff1c7" stroke-linecap="round" stroke-width="4" opacity=".8" />
-                </svg>
-                <span class="art-caption"><span>01</span> FIND YOUR WAY</span>
-                <span class="art-stamp">旅を<br>描こう</span>
-            </figure>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="ゆめの栞 ホーム">
+                <span class="brand-symbol" aria-hidden="true">✳</span>
+                <span>ゆめの栞</span>
+            </a>
+            <a class="archive-link" href="archive.html"><span class="archive-icon" aria-hidden="true">▤</span> 夢の画集 <span class="archive-count" id="archiveCount">0</span></a>
         </header>
 
-        <section class="planner-panel" aria-labelledby="form-title">
-            <div class="section-heading">
-                <span class="step-badge">01</span>
-                <div>
-                    <h2 id="form-title">旅の条件を入力</h2>
-                    <p>まだ決まっていないことは、あとから変更できます。</p>
+        <main id="top">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span></span> A LITTLE BOOK OF DREAMS</p>
+                    <h1 id="hero-title">夢の続きを、<br><em>絵にしよう。</em></h1>
+                    <p class="hero-description">目が覚めても残っていた、不思議な景色。<br>夢のキーワードと選んだ画風から、一枚のイラストを作ります。</p>
+                    <a class="hero-cta" href="create.html">夢を描いてみる <span aria-hidden="true">→</span></a>
                 </div>
-            </div>
-
-            <form id="tripForm">
-                <div class="form-group">
-                    <label for="destination">旅行先 <span class="required">必須</span></label>
-                    <input id="destination" name="destination" type="text" placeholder="例：京都、北海道、台湾" autocomplete="off" required maxlength="100">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="days">旅行日数</label>
-                        <select id="days" name="days" required>
-                            <option value="1">1日</option>
-                            <option value="2" selected>2日</option>
-                            <option value="3">3日</option>
-                            <option value="4">4日</option>
-                            <option value="5">5日</option>
-                            <option value="6">6日</option>
-                            <option value="7">7日</option>
-                            <option value="8">8日</option>
-                            <option value="9">9日</option>
-                            <option value="10">10日</option>
-                            <option value="11">11日</option>
-                            <option value="12">12日</option>
-                            <option value="13">13日</option>
-                            <option value="14">14日</option>
-                        </select>
+                <div class="hero-art" aria-label="月の浮かぶ夢の風景">
+                    <div class="art-frame">
+                        <svg class="dream-landscape" viewBox="0 0 540 430" role="img" aria-label="紫色の夜空に月と山が浮かぶ風景">
+                            <defs>
+                                <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#24203b" />
+                                    <stop offset=".58" stop-color="#5b4a73" />
+                                    <stop offset="1" stop-color="#c17f86" />
+                                </linearGradient>
+                                <linearGradient id="moon" x1=".2" y1="0" x2=".8" y2="1">
+                                    <stop stop-color="#fff4d6" />
+                                    <stop offset="1" stop-color="#e9b98d" />
+                                </linearGradient>
+                                <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop stop-color="#77718f" />
+                                    <stop offset="1" stop-color="#303049" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="540" height="430" fill="url(#night)" />
+                            <circle cx="388" cy="118" r="61" fill="url(#moon)" />
+                            <circle cx="405" cy="99" r="58" fill="#524368" opacity=".48" />
+                            <g fill="#fff3d7" opacity=".9">
+                                <circle cx="78" cy="82" r="2.5"/><circle cx="153" cy="146" r="2"/><circle cx="267" cy="73" r="2"/>
+                                <circle cx="466" cy="207" r="2.5"/><circle cx="328" cy="191" r="1.8"/><circle cx="112" cy="235" r="1.7"/>
+                                <circle cx="211" cy="112" r="1.5"/><circle cx="498" cy="69" r="1.7"/>
+                            </g>
+                            <path d="M0 277 99 201l61 54 100-112 83 105 84-77 113 111v148H0Z" fill="#46405f" opacity=".85" />
+                            <path d="m0 311 112-93 84 64 103-108 87 101 76-60 78 68v147H0Z" fill="url(#hill)" />
+                            <path d="M0 338c88-32 151-4 226-18s142-57 314-17v127H0Z" fill="#24263c" />
+                            <path d="M218 430c29-51 22-85 77-111 43-20 63-13 85-42 17-23 29-31 54-31" fill="none" stroke="#f0c39e" stroke-width="3" stroke-linecap="round" opacity=".72" />
+                            <path d="M78 311c26-16 41-15 65 0m258 20c24-15 42-14 66 1" fill="none" stroke="#b2a2ba" stroke-width="2" stroke-linecap="round" opacity=".48" />
+                            <g fill="#e3aa91" opacity=".72"><circle cx="123" cy="329" r="3"/><circle cx="414" cy="317" r="2.5"/><circle cx="285" cy="369" r="2"/></g>
+                        </svg>
+                        <div class="art-label"><span>NO. 001</span><span>A PLACE BETWEEN SLEEP &amp; SKY</span></div>
                     </div>
-                    <div class="form-group">
-                        <label for="budget">予算 <span class="required">必須</span></label>
-                        <div class="input-with-unit">
-                            <input id="budget" name="budget" type="number" min="1000" step="1000" placeholder="例：50000" required inputmode="numeric">
-                            <span>円</span>
-                        </div>
-                        <small>1人あたりの旅行全体の予算</small>
-                    </div>
+                    <span class="art-note">夢のかけら<br>ここにひとつ。</span>
+                    <span class="orbit orbit-one" aria-hidden="true"></span>
+                    <span class="orbit orbit-two" aria-hidden="true"></span>
                 </div>
+                <div class="hero-index" aria-hidden="true">01 <i></i> 03</div>
+            </section>
 
-                <div class="form-group">
-                    <label for="interests">旅行で楽しみたいこと <span class="optional">任意</span></label>
-                    <textarea id="interests" name="interests" rows="3" placeholder="例：温泉、地元グルメ、自然の中を散歩、歴史ある街並み"></textarea>
-                    <small>複数ある場合は、読点や改行で区切ってください。</small>
-                </div>
+            <section class="home-note" aria-label="アプリの使い方">
+                <span class="home-note-mark" aria-hidden="true">✧</span>
+                <p>夢のかけらを言葉にして、あなただけの画集に残しましょう。</p>
+                <a class="home-note-link" href="create.html">夢を書く <span aria-hidden="true">→</span></a>
+            </section>
+        </main>
 
-                <button class="btn" id="submitButton" type="submit">
-                    <span>旅行プランを作成する</span>
-                    <span class="button-arrow" aria-hidden="true">→</span>
-                </button>
-            </form>
-        </section>
-
-        <p class="loading" id="loading" role="status" aria-live="polite">
-            <span class="loading-dot" aria-hidden="true"></span>
-            条件に合わせて旅のプランを考えています…
-        </p>
-        <p class="error-message" id="errorMessage" role="alert" hidden></p>
-
-        <section class="results" id="results" aria-labelledby="results-title" hidden>
-            <div class="section-heading result-heading">
-                <span class="step-badge">02</span>
-                <div>
-                    <p class="eyebrow">MADE FOR YOUR TRIP</p>
-                    <h2 id="results-title">あなたの旅行プラン</h2>
-                    <p id="tripSummary" class="trip-summary"></p>
-                </div>
-            </div>
-            <div class="itinerary" id="itinerary"></div>
-            <button class="text-button" id="editButton" type="button">条件を変更して作り直す <span aria-hidden="true">↑</span></button>
-        </section>
-
-        <footer>旅のアイデアを、あなたらしく。</footer>
-    </main>
-
-    <script>
-        const form = document.getElementById('tripForm');
-        const submitButton = document.getElementById('submitButton');
-        const loading = document.getElementById('loading');
-        const errorMessage = document.getElementById('errorMessage');
-        const results = document.getElementById('results');
-        const itinerary = document.getElementById('itinerary');
-
-        form.addEventListener('submit', createTripPlan);
-        document.getElementById('editButton').addEventListener('click', () => {
-            document.getElementById('destination').focus();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        async function createTripPlan(event) {
-            event.preventDefault();
-            if (!form.reportValidity()) return;
-
-            const formData = new FormData(form);
-            const destination = formData.get('destination').trim();
-            const days = Number(formData.get('days'));
-            const budget = Number(formData.get('budget'));
-            const interests = formData.get('interests').trim() || '特に指定なし。旅行先の定番や魅力をバランスよく楽しみたい';
-
-            if (!destination || !Number.isFinite(budget) || budget < 1000) {
-                errorMessage.textContent = '旅行先と、1,000円以上の予算を入力してください。';
-                errorMessage.hidden = false;
-                return;
-            }
-
-            errorMessage.hidden = true;
-            results.hidden = true;
-            loading.classList.add('show');
-            submitButton.disabled = true;
-
-            try {
-                const response = await fetch('/api/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        title: 'AI旅行プランメーカー',
-                        destination,
-                        days,
-                        budget,
-                        interests
-                    })
-                });
-
-                const responseText = await response.text();
-                let payload;
-                try {
-                    payload = JSON.parse(responseText);
-                } catch (parseError) {
-                    throw new Error('応答を読み取れませんでした。もう一度お試しください。');
-                }
-
-                if (!response.ok) {
-                    throw new Error(payload.error || '旅行プランを作成できませんでした。');
-                }
-                const validPlans = Array.isArray(payload.data)
-                    && payload.data.length === days
-                    && payload.data.every((dayPlan) => dayPlan
-                        && typeof dayPlan.day === 'string'
-                        && typeof dayPlan.title === 'string'
-                        && Array.isArray(dayPlan.schedule)
-                        && dayPlan.schedule.length > 0
-                        && dayPlan.schedule.every((item) => typeof item === 'string'));
-                if (!validPlans) {
-                    throw new Error('旅行プランの形式が正しくありません。もう一度お試しください。');
-                }
-
-                renderItinerary(payload.data);
-                document.getElementById('tripSummary').textContent = `${destination} ・ ${days}日間 ・ 予算 ${budget.toLocaleString()}円`;
-                results.hidden = false;
-                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } catch (error) {
-                errorMessage.textContent = error.message || '通信に失敗しました。時間をおいてもう一度お試しください。';
-                errorMessage.hidden = false;
-            } finally {
-                loading.classList.remove('show');
-                submitButton.disabled = false;
-            }
-        }
-
-        function renderItinerary(days) {
-            itinerary.replaceChildren();
-
-            days.forEach((dayPlan, index) => {
-                if (!dayPlan || typeof dayPlan !== 'object' || !Array.isArray(dayPlan.schedule)) return;
-
-                const card = document.createElement('article');
-                card.className = 'day-card';
-
-                const dayLabel = document.createElement('p');
-                dayLabel.className = 'day-label';
-                dayLabel.textContent = dayPlan.day || `${index + 1}日目`;
-
-                const title = document.createElement('h3');
-                title.textContent = dayPlan.title || '今日のおすすめ';
-
-                const schedule = document.createElement('ul');
-                schedule.className = 'schedule-list';
-                dayPlan.schedule.forEach((item) => {
-                    const entry = document.createElement('li');
-                    entry.textContent = item;
-                    schedule.appendChild(entry);
-                });
-
-                card.append(dayLabel, title, schedule);
-                itinerary.appendChild(card);
-            });
-
-            if (!itinerary.children.length) {
-                throw new Error('旅行プランの形式が正しくありません。もう一度お試しください。');
-            }
-        }
-    </script>
+        <footer class="site-footer"><span>ゆめの栞</span><span>夢を思い出した朝に。</span></footer>
+    </div>
 </body>
 </html>

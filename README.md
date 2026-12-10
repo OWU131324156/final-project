@@ -1,6 +1,22 @@
-# Generic Web API for LLM Integration
+# ゆめの栞 — 夢を絵にする日記
 
-A flexible Node.js web API that allows you to create LLM-powered applications by simply editing a Markdown prompt file. No code changes required for different use cases.
+見た夢を文章で入力すると、夢のキーワードと画風からブラウザー内でSVGイラストを作るWebアプリです。夢の文章や絵はこのブラウザーのIndexedDBに保存できます。夢の文章は外部サービスへ送信されず、APIキーも不要です。
+
+## 夢のアプリを起動する
+
+夢の日記はNode.jsやAPIキーなしで起動できます。プロジェクトのルートで静的サーバーを起動します。
+
+   ```bash
+   python3 -m http.server 8080 --directory public
+   ```
+
+起動後、`http://localhost:8080` を開きます。旅行プランナー、クイズ、汎用APIを使う場合は、下のNode.jsサーバー設定も利用できます。
+
+旅行プランナーは `/travel.html`、クイズは `/quiz.html` から開けます。
+
+## Generic Web API
+
+このプロジェクトには、`prompt.md` を編集して LLM アプリを作る汎用 API も含まれています。
 
 ## Features
 

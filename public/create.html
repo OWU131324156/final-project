@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171525">
+    <meta name="description" content="覚えている夢を言葉にして、イラストにしてみましょう。">
+    <title>夢を書く — ゆめの栞</title>
+    <link rel="stylesheet" href="dream.css">
+    <script src="dream-app.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="ゆめの栞 ホーム">
+                <span class="brand-symbol" aria-hidden="true">✳</span>
+                <span>ゆめの栞</span>
+            </a>
+            <a class="archive-link" href="archive.html"><span class="archive-icon" aria-hidden="true">▤</span> 夢の画集 <span class="archive-count" id="archiveCount">0</span></a>
+        </header>
+
+        <main class="subpage create-page">
+            <div class="page-intro">
+                <p class="eyebrow">WRITE A DREAM</p>
+                <h1>どんな夢を見た？</h1>
+                <p>思い出せるところだけで大丈夫。色や気持ちも書いてみて。</p>
+            </div>
+
+            <section class="creator" aria-label="夢の入力">
+                <form id="dreamFormElement">
+                    <label class="visually-hidden" for="dreamText">見た夢の内容</label>
+                    <div class="textarea-wrap">
+                        <textarea id="dreamText" name="dreamText" rows="5" minlength="1" maxlength="2000" placeholder="例：夜の海の上を走る電車に乗っていた。窓の外には大きな月が見えて、隣の席には昔飼っていた猫がいた。怖いような、なつかしいような気持ちだった。" required></textarea>
+                        <div class="textarea-footer">
+                            <span class="write-hint"><span aria-hidden="true">✧</span> 夢は断片的でも、そのままでも。</span>
+                            <span class="character-count"><span id="characterCount">0</span> / 2000</span>
+                        </div>
+                    </div>
+
+                    <div class="dream-date-field">
+                        <label for="dreamDate">夢を見た日 <span>（任意・初期値は今日）</span></label>
+                        <input id="dreamDate" name="dreamDate" type="date">
+                    </div>
+
+                    <div class="style-heading">
+                        <div>
+                            <p class="eyebrow">CHOOSE YOUR MOOD</p>
+                            <h2>絵のタッチ</h2>
+                        </div>
+                        <span class="optional-label">好きな雰囲気を選べます</span>
+                    </div>
+                    <fieldset class="style-options">
+                        <legend class="visually-hidden">絵のタッチを選ぶ</legend>
+                        <label class="style-option selected">
+                            <input type="radio" name="style" value="storybook" checked>
+                            <span class="style-swatch swatch-storybook" aria-hidden="true"><i></i></span>
+                            <span class="style-name">絵本のような</span>
+                            <span class="style-caption">やわらかく、あたたかい</span>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="style" value="cinematic">
+                            <span class="style-swatch swatch-cinematic" aria-hidden="true"><i></i></span>
+                            <span class="style-name">映画のワンシーン</span>
+                            <span class="style-caption">光と影のある風景</span>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="style" value="watercolor">
+                            <span class="style-swatch swatch-watercolor" aria-hidden="true"><i></i></span>
+                            <span class="style-name">水彩画のような</span>
+                            <span class="style-caption">にじむ色、淡い輪郭</span>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="style" value="collage">
+                            <span class="style-swatch swatch-collage" aria-hidden="true"><i></i></span>
+                            <span class="style-name">不思議なコラージュ</span>
+                            <span class="style-caption">自由でちょっと奇妙</span>
+                        </label>
+                    </fieldset>
+
+                    <button class="create-button" id="createButton" type="submit">
+                        <span class="button-sparkle" aria-hidden="true">✧</span>
+                        <span>この夢を絵にする</span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <p class="privacy-note"><span aria-hidden="true">⌂</span> 夢の文章は外部に送信されません。イラストと記録はこの端末のブラウザー内に保存されます。</p>
+                </form>
+            </section>
+
+            <p class="loading-message" id="loadingMessage" role="status" aria-live="polite" hidden>
+                <span class="loading-orb" aria-hidden="true"></span>
+                <span><strong>夢の景色を描いています…</strong><small>少しだけお待ちください</small></span>
+            </p>
+            <p class="error-message" id="errorMessage" role="alert" hidden></p>
+            <a class="subpage-back" href="index.html">← ホームに戻る</a>
+        </main>
+
+        <footer class="site-footer"><span>ゆめの栞</span><span>夢を思い出した朝に。</span></footer>
+    </div>
+</body>
+</html>

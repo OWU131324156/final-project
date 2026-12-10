@@ -30,8 +30,77 @@ try {
 
 const OPENAI_API_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
 const GEMINI_API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/';
+const OPENAI_IMAGE_ENDPOINT = 'https://api.openai.com/v1/images/generations';
 
-// public/ 内の .html 一覧を返す（index.html がこの一覧を使ってリンクを表示する）
+// 夢の文章からイメージ画像を生成する。APIキーはサーバー内に保持する。
+app.post('/api/dream-image', async (req, res) => {
+    const dreamText = typeof req.body?.dreamText === 'string' ? req.body.dreamText.trim() : '';
+    const styles = {
+        storybook: 'a softly painted picture-book illustration, gentle colors and delicate texture',
+        cinematic: 'a surreal cinematic still, atmospheric lighting and subtle film grain',
+        watercolor: 'an ethereal watercolor painting, flowing pigments and soft edges',
+        collage: 'a poetic mixed-media collage, layered paper textures and unexpected scale',
+    };
+    const style = styles[req.body?.style];
+
+    if (!dreamText || dreamText.length > 2000) {
+        return res.status(400).json({ error: '夢の内容は1〜2,000文字で入力してください。' });
+    }
+    if (!style) {
+        return res.status(400).json({ error: '絵のタッチを選び直してください。' });
+    }
+
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+        return res.status(503).json({ error: '画像生成の準備ができていません。OPENAI_API_KEYを設定してください。' });
+    }
+
+    const prompt = [
+        'Create one beautiful, evocative illustration of a dream scene.',
+        'Preserve the concrete objects, people, places, and emotional atmosphere described below.',
+        'Let the scene feel dreamlike and slightly surreal while remaining visually coherent.',
+        'Do not add captions, lettering, borders, or a collage of multiple unrelated scenes.',
+        `Art direction: ${style}.`,
+        `Dream description: ${dreamText}`,
+    ].join('\n');
+
+    try {
+        const response = await fetch(OPENAI_IMAGE_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+                model: process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2',
+                prompt,
+                size: '1024x1024',
+                quality: 'medium',
+                output_format: 'jpeg',
+                n: 1,
+            }),
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+            console.error('Image API Error:', payload.error?.message || response.statusText);
+            return res.status(502).json({ error: '画像を作れませんでした。少し時間をおいて、もう一度お試しください。' });
+        }
+
+        const image = payload.data?.[0]?.b64_json;
+        if (typeof image !== 'string' || !image) {
+            throw new Error('Image API returned no image data');
+        }
+
+        res.set('Cache-Control', 'no-store');
+        res.json({ image: `data:image/jpeg;base64,${image}` });
+    } catch (error) {
+        console.error('Dream image generation error:', error);
+        res.status(502).json({ error: '画像生成に接続できませんでした。時間をおいて、もう一度お試しください。' });
+    }
+});
+
+// public/ 内のアプリページ一覧を返す
 app.get('/api/pages', (req, res) => {
     const files = fs.readdirSync('public')
         .filter(name => name.endsWith('.html') && name !== 'index.html');

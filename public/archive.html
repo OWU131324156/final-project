@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171525">
+    <meta name="description" content="このブラウザーに保存した夢の画集です。">
+    <title>夢の画集 — ゆめの栞</title>
+    <link rel="stylesheet" href="dream.css">
+    <script src="dream-app.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="ゆめの栞 ホーム">
+                <span class="brand-symbol" aria-hidden="true">✳</span>
+                <span>ゆめの栞</span>
+            </a>
+            <a class="archive-link" href="create.html?new=1">夢を書く <span aria-hidden="true">＋</span></a>
+        </header>
+
+        <main class="subpage archive-page">
+            <section class="archive-section" aria-labelledby="archiveTitle">
+                <div class="archive-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PRIVATE GALLERY</p>
+                        <h1 id="archiveTitle">夢の画集 <span class="archive-count" id="archiveCount" aria-label="保存した夢の数">0</span></h1>
+                        <p>このブラウザーに保存した、夢のかけら。</p>
+                    </div>
+                    <button class="clear-archive" id="clearArchive" type="button" hidden>すべて消去</button>
+                </div>
+                <div class="archive-grid" id="archiveGrid"></div>
+                <div class="empty-archive" id="emptyArchive">
+                    <span class="empty-moon" aria-hidden="true">☾</span>
+                    <p>まだ夢はありません。<br>ひとつ目の夢を描いてみよう。</p>
+                    <a class="primary-link" href="create.html?new=1">夢を書く <span aria-hidden="true">→</span></a>
+                </div>
+                <p class="error-message" id="archiveError" role="alert" hidden></p>
+            </section>
+            <a class="subpage-back" href="index.html">← ホームに戻る</a>
+        </main>
+
+        <footer class="site-footer"><span>ゆめの栞</span><span>夢を思い出した朝に。</span></footer>
+    </div>
+</body>
+</html>

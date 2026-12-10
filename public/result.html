@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171525">
+    <meta name="description" content="夢から生まれた絵を振り返り、画集に保存できます。">
+    <title>夢の絵 — ゆめの栞</title>
+    <link rel="stylesheet" href="dream.css">
+    <script src="dream-app.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="ゆめの栞 ホーム">
+                <span class="brand-symbol" aria-hidden="true">✳</span>
+                <span>ゆめの栞</span>
+            </a>
+            <a class="archive-link" href="archive.html"><span class="archive-icon" aria-hidden="true">▤</span> 夢の画集 <span class="archive-count" id="archiveCount">0</span></a>
+        </header>
+
+        <main class="subpage result-page">
+            <div class="page-intro result-intro">
+                <p class="eyebrow">YOUR DREAM, IN PICTURES</p>
+                <h1>夢のかけら</h1>
+                <p>夢の景色を、ここに残しました。</p>
+            </div>
+
+            <p class="loading-message result-loading" id="loadingMessage" role="status" aria-live="polite" hidden>
+                <span class="loading-orb" aria-hidden="true"></span>
+                <span><strong>夢の景色を描いています…</strong><small>少しだけお待ちください</small></span>
+            </p>
+            <p class="error-message" id="errorMessage" role="alert" hidden></p>
+
+            <section class="result-section" id="resultSection" aria-labelledby="resultTitle" hidden>
+                <div class="result-layout">
+                    <div class="result-image-wrap">
+                        <img id="resultImage" alt="入力した夢をもとに生成したイラスト">
+                        <span class="image-corner image-corner-tl" aria-hidden="true"></span>
+                        <span class="image-corner image-corner-br" aria-hidden="true"></span>
+                        <span class="image-mark" aria-hidden="true">✳</span>
+                    </div>
+                    <div class="result-copy">
+                        <p class="eyebrow">A DREAM REMEMBERED</p>
+                        <h2 id="resultTitle">夢のかけら</h2>
+                        <p class="result-date" id="resultDate"></p>
+                        <blockquote id="resultDream"></blockquote>
+                        <div class="result-actions">
+                            <button class="save-button" id="saveButton" type="button"><span aria-hidden="true">＋</span> 夢の画集にしまう</button>
+                            <button class="regenerate-button" id="regenerateButton" type="button">この夢をもう一度描く <span aria-hidden="true">↗</span></button>
+                        </div>
+                        <p class="saved-message" id="savedMessage" role="status" hidden>画集にしまいました。あとからいつでも見返せます。</p>
+                    </div>
+                </div>
+                <nav class="result-next-actions" aria-label="次の操作">
+                    <a class="primary-link" href="create.html?new=1">別の夢を書く <span aria-hidden="true">→</span></a>
+                    <a class="secondary-link" href="archive.html">夢の画集を見る</a>
+                </nav>
+            </section>
+
+            <section class="missing-state" id="missingEntry" hidden>
+                <span class="empty-moon" aria-hidden="true">☾</span>
+                <h2>表示する夢がありません</h2>
+                <p>夢を描くと、ここに結果が表示されます。</p>
+                <a class="primary-link" href="create.html?new=1">夢を書く <span aria-hidden="true">→</span></a>
+            </section>
+        </main>
+
+        <footer class="site-footer"><span>ゆめの栞</span><span>夢を思い出した朝に。</span></footer>
+    </div>
+</body>
+</html>
