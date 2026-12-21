@@ -2,7 +2,104 @@
     const DATABASE_NAME = 'yume-no-shiori';
     const DATABASE_VERSION = 2;
     const CURRENT_ENTRY_KEY = 'latest';
+    const SCENE_WIDTH = 1200;
+    const SCENE_HEIGHT = 800;
     let databasePromise;
+
+    const ASSET_CATEGORIES = [
+        { id: 'backgrounds', label: '背景', instruction: '背景を選ぶと、絵の下地が変わります。', kind: 'background' },
+        { id: 'people', label: '人', instruction: '人物をタップすると、絵の中に追加されます。', kind: 'sticker' },
+        { id: 'animals', label: '動物', instruction: '動物をタップすると、絵の真ん中に追加されます。', kind: 'sticker' },
+        { id: 'foods', label: '食べ物', instruction: '食べ物をタップすると、絵の真ん中に追加されます。', kind: 'sticker' },
+        { id: 'vehicles', label: '乗り物', instruction: '乗り物をタップすると、絵の真ん中に追加されます。', kind: 'sticker' },
+        { id: 'objects', label: '小物', instruction: '小物をタップすると、絵の真ん中に追加されます。', kind: 'sticker' },
+        { id: 'other', label: 'その他', instruction: '好きな素材をタップして、夢の絵に追加しましょう。', kind: 'sticker' },
+    ];
+
+    const ASSETS = {
+        backgrounds: [
+            { id: 'beach', name: '海辺', src: 'assets/backgrounds/beach.svg' },
+            { id: 'forest', name: '森', src: 'assets/backgrounds/forest.svg' },
+            { id: 'sky', name: '星空', src: 'assets/backgrounds/sky.svg' },
+            { id: 'town', name: '街', src: 'assets/backgrounds/town.svg' },
+            { id: 'mountain', name: '山', src: 'assets/backgrounds/mountain.svg' },
+            { id: 'snowy', name: '雪景色', src: 'assets/backgrounds/snowy.svg' },
+            { id: 'bedroom', name: 'お部屋', src: 'assets/backgrounds/bedroom.svg' },
+            { id: 'underwater', name: '海の中', src: 'assets/backgrounds/underwater.svg' },
+            { id: 'garden', name: '花畑', src: 'assets/backgrounds/garden.svg' },
+            { id: 'desert', name: '砂漠', src: 'assets/backgrounds/desert.svg' },
+        ],
+        people: [
+            { id: 'child', name: 'こども', src: 'assets/people/child.svg' },
+            { id: 'young-woman', name: '若い女性', src: 'assets/people/young-woman.svg' },
+            { id: 'young-man', name: '若い男性', src: 'assets/people/young-man.svg' },
+            { id: 'adult', name: '大人', src: 'assets/people/adult.svg' },
+            { id: 'elder-woman', name: '年配の女性', src: 'assets/people/elder-woman.svg' },
+            { id: 'elder-man', name: '年配の男性', src: 'assets/people/elder-man.svg' },
+        ],
+        animals: [
+            { id: 'cat', name: 'ねこ', src: 'assets/stickers/cat.svg' },
+            { id: 'dog', name: 'いぬ', src: 'assets/stickers/dog.svg' },
+            { id: 'rabbit', name: 'うさぎ', src: 'assets/stickers/rabbit.svg' },
+            { id: 'bird', name: 'ことり', src: 'assets/stickers/bird.svg' },
+            { id: 'fox', name: 'きつね', src: 'assets/stickers/fox.svg' },
+            { id: 'bear', name: 'くま', src: 'assets/stickers/bear.svg' },
+            { id: 'fish', name: 'さかな', src: 'assets/stickers/fish.svg' },
+            { id: 'turtle', name: 'かめ', src: 'assets/stickers/turtle.svg' },
+            { id: 'butterfly', name: 'ちょうちょ', src: 'assets/stickers/butterfly.svg' },
+            { id: 'owl', name: 'ふくろう', src: 'assets/stickers/owl.svg' },
+        ],
+        foods: [
+            { id: 'cake', name: 'ケーキ', src: 'assets/stickers/cake.svg' },
+            { id: 'bread', name: 'パン', src: 'assets/stickers/bread.svg' },
+            { id: 'apple', name: 'りんご', src: 'assets/stickers/apple.svg' },
+            { id: 'grapes', name: 'ぶどう', src: 'assets/stickers/grapes.svg' },
+            { id: 'strawberry', name: 'いちご', src: 'assets/stickers/strawberry.svg' },
+            { id: 'orange', name: 'オレンジ', src: 'assets/stickers/orange.svg' },
+            { id: 'sushi', name: 'おすし', src: 'assets/stickers/sushi.svg' },
+            { id: 'pizza', name: 'ピザ', src: 'assets/stickers/pizza.svg' },
+            { id: 'icecream', name: 'アイス', src: 'assets/stickers/icecream.svg' },
+            { id: 'donut', name: 'ドーナツ', src: 'assets/stickers/donut.svg' },
+        ],
+        vehicles: [
+            { id: 'train', name: '電車', src: 'assets/stickers/train.svg' },
+            { id: 'car', name: '車', src: 'assets/stickers/car.svg' },
+            { id: 'airplane', name: '飛行機', src: 'assets/stickers/airplane.svg' },
+            { id: 'boat', name: '船', src: 'assets/stickers/boat.svg' },
+            { id: 'bus', name: 'バス', src: 'assets/stickers/bus.svg' },
+            { id: 'bicycle', name: '自転車', src: 'assets/stickers/bicycle.svg' },
+            { id: 'rocket', name: 'ロケット', src: 'assets/stickers/rocket.svg' },
+            { id: 'hotairballoon', name: '気球', src: 'assets/stickers/hotairballoon.svg' },
+            { id: 'scooter', name: 'スクーター', src: 'assets/stickers/scooter.svg' },
+            { id: 'submarine', name: '潜水艦', src: 'assets/stickers/submarine.svg' },
+        ],
+        objects: [
+            { id: 'book', name: '本', src: 'assets/stickers/book.svg' },
+            { id: 'clock', name: '時計', src: 'assets/stickers/clock.svg' },
+            { id: 'umbrella', name: '傘', src: 'assets/stickers/umbrella.svg' },
+            { id: 'balloon', name: '風船', src: 'assets/stickers/balloon.svg' },
+            { id: 'lamp', name: 'ランプ', src: 'assets/stickers/lamp.svg' },
+            { id: 'key', name: 'かぎ', src: 'assets/stickers/key.svg' },
+            { id: 'hat', name: 'ぼうし', src: 'assets/stickers/hat.svg' },
+            { id: 'camera', name: 'カメラ', src: 'assets/stickers/camera.svg' },
+            { id: 'teacup', name: 'ティーカップ', src: 'assets/stickers/teacup.svg' },
+            { id: 'magicwand', name: '魔法のつえ', src: 'assets/stickers/magicwand.svg' },
+        ],
+        other: [
+            { id: 'moon', name: '月', src: 'assets/stickers/moon.svg' },
+            { id: 'star', name: '星', src: 'assets/stickers/star.svg' },
+            { id: 'rainbow', name: '虹', src: 'assets/stickers/rainbow.svg' },
+            { id: 'flower', name: '花', src: 'assets/stickers/flower.svg' },
+            { id: 'cloud', name: '雲', src: 'assets/stickers/cloud.svg' },
+            { id: 'planet', name: '惑星', src: 'assets/stickers/planet.svg' },
+            { id: 'comet', name: 'すい星', src: 'assets/stickers/comet.svg' },
+            { id: 'leaf', name: '葉っぱ', src: 'assets/stickers/leaf.svg' },
+            { id: 'mushroom', name: 'きのこ', src: 'assets/stickers/mushroom.svg' },
+            { id: 'shell', name: '貝がら', src: 'assets/stickers/shell.svg' },
+        ],
+    };
+    const ASSET_BY_ID = new Map(Object.values(ASSETS).flat().map((asset) => [asset.id, asset]));
+    const imageCache = new Map();
 
     function openDatabase() {
         if (!('indexedDB' in window)) {
@@ -83,109 +180,14 @@
         }
     }
 
-    function hashText(value) {
-        let hash = 2166136261;
-        for (let index = 0; index < value.length; index += 1) {
-            hash ^= value.charCodeAt(index);
-            hash = Math.imul(hash, 16777619);
-        }
-        return hash >>> 0;
-    }
-
-    function escapeXml(value) {
-        return value.replace(/[&<>"']/g, (character) => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
-        })[character]);
-    }
-
-    function createDreamIllustration(dreamText, style, variation) {
-        const palettes = {
-            storybook: { sky: '#292743', dusk: '#675275', glow: '#e2a18c', light: '#ffe6b7', far: '#56506e', near: '#282b45', water: '#33455a', accent: '#e9b28f' },
-            cinematic: { sky: '#131d33', dusk: '#39405f', glow: '#bd7784', light: '#f4c995', far: '#39435f', near: '#1b293d', water: '#203c50', accent: '#efa67f' },
-            watercolor: { sky: '#5d5576', dusk: '#b18a9b', glow: '#edb99d', light: '#fff0cf', far: '#81768e', near: '#4a5369', water: '#738595', accent: '#f4c1a4' },
-            collage: { sky: '#35304d', dusk: '#94687f', glow: '#e2a17e', light: '#ffe1a4', far: '#62506d', near: '#30354e', water: '#42546a', accent: '#f3b28c' },
-        };
-        const colors = palettes[style] || palettes.storybook;
-        const random = (() => {
-            let state = hashText(`${dreamText}:${style}:${variation}`) || 1;
-            return () => {
-                state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-                return state / 4294967296;
-            };
-        })();
-        const sea = /海|波|水|湖|川|船|魚|泳|雨|水辺/.test(dreamText);
-        const train = /電車|列車|汽車|駅|線路|バス/.test(dreamText);
-        const cat = /猫|ねこ|ネコ/.test(dreamText);
-        const bird = /鳥|羽|翼|飛ん|飛行|空を飛/.test(dreamText);
-        const forest = /森|木|林|山|草原/.test(dreamText);
-        const house = /家|部屋|窓|扉|建物|学校/.test(dreamText);
-        const flowers = /花|庭|植物/.test(dreamText);
-        const stars = Array.from({ length: 34 }, () => {
-            const x = Math.round(random() * 960);
-            const y = Math.round(45 + random() * 420);
-            const radius = (random() * 2.2 + .7).toFixed(1);
-            const opacity = (random() * .55 + .25).toFixed(2);
-            return `<circle cx="${x}" cy="${y}" r="${radius}" fill="#fff4d8" opacity="${opacity}"/>`;
-        }).join('');
-        const clouds = Array.from({ length: 3 }, (_, index) => {
-            const x = Math.round(95 + random() * 760);
-            const y = Math.round(160 + random() * 190);
-            const opacity = (random() * .14 + .06).toFixed(2);
-            return `<path d="M${x} ${y}q20-22 41 0 18-27 42-3 28-8 39 13H${x}Z" fill="#f7d9d1" opacity="${opacity}"/>`;
-        }).join('');
-
-        const horizon = sea
-            ? `<path d="M0 555q120-34 240 0t240 0 240 0 240 0v405H0Z" fill="${colors.water}"/><path d="M0 604q130-32 260 0t260 0 260 0 180 0M0 687q110-25 220 0t220 0 220 0 220 0M0 785q140-30 280 0t280 0 280 0 120 0" fill="none" stroke="${colors.accent}" stroke-opacity=".4" stroke-width="3"/>`
-            : `<path d="M0 626 150 445l94 102 157-206 136 196 120-123 163 177 82-82 58 91v360H0Z" fill="${colors.far}"/><path d="M0 701q139-83 283-8t286-4 391 16v255H0Z" fill="${colors.near}"/>`;
-
-        const trainArt = train
-            ? `<g transform="translate(225 540)"><path d="M0 82h428l-26 92H31Z" fill="#25263f" opacity=".55"/><path d="M34 0h315q42 0 53 43l12 78H0V39Q0 0 34 0Z" fill="${colors.accent}"/><path d="M18 48h55v47H18Zm73 0h57v47H91Zm75 0h57v47h-57Zm75 0h57v47h-57Zm75 0h55v47h-55Z" fill="#34334e" opacity=".88"/><path d="M0 112h414" stroke="#fff0d1" stroke-width="8" opacity=".75"/><circle cx="85" cy="126" r="13" fill="#24283f"/><circle cx="329" cy="126" r="13" fill="#24283f"/><path d="M-8 187h455m-420 0 28-15m59 15 28-15m59 15 28-15m59 15 28-15m59 15 28-15" stroke="${colors.accent}" stroke-opacity=".7" stroke-width="4"/></g>`
-            : '';
-        const catArt = cat
-            ? `<g transform="translate(705 603)" fill="#25253f"><path d="M22 80q-23-21-16-53L9 0l22 15Q54 4 78 16L97 0l8 31q10 38-16 57-28 21-67-8Z"/><ellipse cx="55" cy="95" rx="39" ry="47"/><path d="M80 125q54 2 45-42-4-16 7-25 15 40-4 66-17 22-51 15Z"/></g><circle cx="750" cy="646" r="3" fill="${colors.light}"/><circle cx="779" cy="646" r="3" fill="${colors.light}"/>`
-            : '';
-        const birdArt = bird
-            ? `<g fill="none" stroke="${colors.light}" stroke-width="5" stroke-linecap="round" opacity=".78"><path d="M190 270q30-31 60 0 30-31 60 0"/><path d="M590 190q24-25 48 0 24-25 48 0"/><path d="M420 350q18-20 36 0 18-20 36 0"/></g>`
-            : '';
-        const forestArt = forest
-            ? Array.from({ length: 8 }, (_, index) => {
-                const x = 35 + index * 128 + Math.round(random() * 38);
-                const y = 675 + Math.round(random() * 75);
-                const size = 48 + Math.round(random() * 42);
-                return `<g transform="translate(${x} ${y})"><path d="M${size / 2} 0 0 ${size}h${size}Z" fill="${index % 2 ? colors.far : colors.near}"/><path d="M${size / 2} ${size * .55}v${size * .72}" stroke="#29283f" stroke-width="9"/></g>`;
-            }).join('')
-            : '';
-        const houseArt = house
-            ? `<g transform="translate(338 535)"><path d="m0 86 142-112 142 112v176H0Z" fill="#55445f"/><path d="m-20 88 162-132L304 88" fill="none" stroke="${colors.accent}" stroke-width="18" stroke-linejoin="round"/><rect x="38" y="112" width="65" height="72" fill="${colors.light}" opacity=".8"/><rect x="176" y="112" width="65" height="72" fill="${colors.light}" opacity=".8"/><rect x="118" y="146" width="49" height="66" fill="#29263f"/></g>`
-            : '';
-        const flowerArt = flowers
-            ? Array.from({ length: 13 }, (_, index) => {
-                const x = 35 + index * 76 + Math.round(random() * 20);
-                const y = 830 - Math.round(random() * 100);
-                return `<g transform="translate(${x} ${y})"><path d="M0 8v62" stroke="#87927d" stroke-width="4"/><circle cx="0" cy="0" r="8" fill="${index % 2 ? colors.accent : colors.light}"/><circle cx="-8" cy="0" r="5" fill="${colors.accent}"/><circle cx="8" cy="0" r="5" fill="${colors.accent}"/><circle cy="-8" r="5" fill="${colors.accent}"/><circle cy="8" r="5" fill="${colors.accent}"/></g>`;
-            }).join('')
-            : '';
-        const collageShapes = style === 'collage'
-            ? `<path d="M0 510 285 470 365 960H0Z" fill="#d58b79" opacity=".24"/><path d="m640 490 320 30v440H710Z" fill="#aaa0bd" opacity=".23"/><path d="m390 0 115 0-32 230-128-35Z" fill="#efc09a" opacity=".17"/>`
-            : '';
-        const title = escapeXml(dreamText.slice(0, 100));
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-label="${title}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${colors.sky}"/><stop offset=".68" stop-color="${colors.dusk}"/><stop offset="1" stop-color="${colors.glow}"/></linearGradient><radialGradient id="halo"><stop stop-color="${colors.light}" stop-opacity=".48"/><stop offset="1" stop-color="${colors.light}" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="22"/></filter><pattern id="grain" width="29" height="29" patternUnits="userSpaceOnUse"><circle cx="3" cy="7" r="1" fill="#fff" opacity=".15"/><circle cx="21" cy="19" r="1" fill="#fff" opacity=".12"/></pattern></defs><rect width="960" height="960" fill="url(#sky)"/><circle cx="710" cy="236" r="190" fill="url(#halo)" filter="url(#soft)"/><circle cx="710" cy="236" r="59" fill="${colors.light}"/><circle cx="735" cy="215" r="56" fill="${colors.dusk}" opacity=".75"/>${stars}${clouds}${birdArt}${horizon}${collageShapes}${forestArt}${houseArt}${trainArt}${catArt}${flowerArt}<rect width="960" height="960" fill="url(#grain)" opacity=".44"/><path d="M25 25h48M25 25v48m862-48h48m0 0v48M25 887v48m0 0h48m862-48v48m0 0h-48" fill="none" stroke="${colors.light}" stroke-opacity=".45" stroke-width="2"/></svg>`;
-        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
-
-    async function postDreamImage(dreamText, style) {
-        // 夢の文章を外部サービスへ送らず、ブラウザー内でイラストを組み立てる。
-        const variation = `${Date.now()}-${Math.random()}`;
-        return createDreamIllustration(dreamText, style, variation);
-    }
-
-    function createEntry(dreamText, style, image, dreamDate = '') {
+    function createEntry(dreamText, image, dreamDate, backgroundId, items) {
         return {
             id: `dream-${Date.now()}-${Math.random().toString(16).slice(2)}`,
             dreamText,
-            style,
-            image,
             dreamDate,
+            image,
+            background: backgroundId,
+            items,
             createdAt: new Date().toISOString(),
         };
     }
@@ -199,7 +201,6 @@
     function formatDreamDate(entry) {
         if (entry.dreamDate === '') return '日付未設定';
         if (entry.dreamDate) return formatDate(`${entry.dreamDate}T00:00:00`);
-        // 夢の日付を持たない旧記録は、作成日を表示する。
         return formatDate(entry.createdAt);
     }
 
@@ -208,6 +209,56 @@
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
+    }
+
+    function loadImage(asset) {
+        if (!imageCache.has(asset.src)) {
+            const promise = new Promise((resolve, reject) => {
+                const image = new Image();
+                image.onload = () => resolve(image);
+                image.onerror = () => reject(new Error(`画像素材「${asset.name}」を読み込めませんでした。`));
+                image.src = asset.src;
+            });
+            imageCache.set(asset.src, promise);
+        }
+        return imageCache.get(asset.src);
+    }
+
+    function composeScene(backgroundId, items) {
+        const background = ASSET_BY_ID.get(backgroundId);
+        if (!background) return Promise.reject(new Error('背景を選び直してください。'));
+
+        return Promise.all([
+            loadImage(background),
+            ...items.map((item) => {
+                const asset = ASSET_BY_ID.get(item.assetId);
+                if (!asset) throw new Error('絵に使った素材が見つかりません。');
+                return loadImage(asset);
+            }),
+        ]).then((images) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = SCENE_WIDTH;
+            canvas.height = SCENE_HEIGHT;
+            const context = canvas.getContext('2d');
+            if (!context) throw new Error('絵をまとめられませんでした。');
+
+            const backgroundImage = images[0];
+            const scale = Math.max(SCENE_WIDTH / backgroundImage.naturalWidth, SCENE_HEIGHT / backgroundImage.naturalHeight);
+            const width = backgroundImage.naturalWidth * scale;
+            const height = backgroundImage.naturalHeight * scale;
+            context.drawImage(backgroundImage, (SCENE_WIDTH - width) / 2, (SCENE_HEIGHT - height) / 2, width, height);
+
+            items.forEach((item, index) => {
+                const image = images[index + 1];
+                const itemWidth = SCENE_WIDTH * item.size / 100;
+                const itemHeight = itemWidth * image.naturalHeight / image.naturalWidth;
+                const x = SCENE_WIDTH * item.x / 100 - itemWidth / 2;
+                const y = SCENE_HEIGHT * item.y / 100 - itemHeight / 2;
+                context.drawImage(image, x, y, itemWidth, itemHeight);
+            });
+
+            return canvas.toDataURL('image/jpeg', 0.9);
+        });
     }
 
     function initializeCreatePage() {
@@ -220,20 +271,241 @@
         const loadingMessage = document.getElementById('loadingMessage');
         const errorMessage = document.getElementById('errorMessage');
         const characterCount = document.getElementById('characterCount');
-        const styleInputs = [...document.querySelectorAll('.style-option input')];
+        const assetGrid = document.getElementById('assetGrid');
+        const instruction = document.getElementById('assetInstruction');
+        const sceneStage = document.getElementById('sceneStage');
+        const sceneBackground = document.getElementById('sceneBackground');
+        const sceneItems = document.getElementById('sceneItems');
+        const sceneCount = document.getElementById('sceneCount');
+        const emptyNote = document.getElementById('sceneEmptyNote');
+        const sizeControl = document.getElementById('itemSize');
+        const sizeValue = document.getElementById('itemSizeValue');
+        const selectedItemName = document.getElementById('selectedItemName');
+        const deleteItemButton = document.getElementById('deleteItemButton');
+        const tabs = [...document.querySelectorAll('.category-tab')];
 
-        function updateStyleSelection() {
-            document.querySelectorAll('.style-option').forEach((option) => {
-                option.classList.toggle('selected', option.querySelector('input').checked);
+        const state = {
+            category: 'backgrounds',
+            backgroundId: 'beach',
+            items: [],
+            selectedItemId: null,
+            activeDrag: null,
+        };
+
+        function renderAssets() {
+            const category = ASSET_CATEGORIES.find((item) => item.id === state.category);
+            const assets = ASSETS[state.category];
+            instruction.textContent = `${category.instruction}（全${assets.length}種類）`;
+            assetGrid.setAttribute('aria-label', `${category.label}の一覧`);
+            assetGrid.replaceChildren(...assets.map((asset) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'asset-choice';
+                button.dataset.assetId = asset.id;
+                button.dataset.kind = category.kind;
+                const isSelectedBackground = category.kind === 'background' && state.backgroundId === asset.id;
+                button.classList.toggle('is-selected', isSelectedBackground);
+                button.setAttribute('aria-pressed', String(isSelectedBackground));
+
+                const image = document.createElement('img');
+                image.src = asset.src;
+                image.alt = '';
+                image.loading = 'lazy';
+                const name = document.createElement('span');
+                name.textContent = asset.name;
+                button.append(image, name);
+                return button;
+            }));
+        }
+
+        function updateSelectedItemControls() {
+            const selected = state.items.find((item) => item.instanceId === state.selectedItemId);
+            sizeControl.disabled = !selected;
+            deleteItemButton.disabled = !selected;
+            if (!selected) {
+                selectedItemName.textContent = '素材を選ぶと大きさを変えられます';
+                sizeValue.textContent = '—';
+                return;
+            }
+            const asset = ASSET_BY_ID.get(selected.assetId);
+            selectedItemName.textContent = `${asset.name}を選択中`;
+            sizeControl.value = selected.size;
+            sizeValue.textContent = `${selected.size}%`;
+        }
+
+        function applyItemPosition(button, item) {
+            button.style.left = `${item.x}%`;
+            button.style.top = `${item.y}%`;
+            button.style.width = `${item.size}%`;
+        }
+
+        function renderSceneItems() {
+            sceneBackground.src = ASSET_BY_ID.get(state.backgroundId).src;
+            sceneItems.replaceChildren(...state.items.map((item) => {
+                const asset = ASSET_BY_ID.get(item.assetId);
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'placed-item';
+                button.classList.toggle('is-selected', item.instanceId === state.selectedItemId);
+                button.setAttribute('aria-pressed', String(item.instanceId === state.selectedItemId));
+                button.setAttribute('aria-label', `${asset.name}。ドラッグして移動。矢印キーでも動かせます。`);
+                button.dataset.itemId = item.instanceId;
+                const image = document.createElement('img');
+                image.src = asset.src;
+                image.alt = '';
+                image.draggable = false;
+                button.append(image);
+                applyItemPosition(button, item);
+                return button;
+            }));
+            sceneCount.textContent = `素材 ${state.items.length}こ`;
+            emptyNote.hidden = state.items.length > 0;
+            updateSelectedItemControls();
+        }
+
+        function chooseCategory(categoryId) {
+            state.category = categoryId;
+            tabs.forEach((tab) => {
+                const isActive = tab.dataset.category === categoryId;
+                tab.classList.toggle('is-active', isActive);
+                tab.setAttribute('aria-selected', String(isActive));
             });
+            renderAssets();
+        }
+
+        function addItem(asset) {
+            const index = state.items.length;
+            const positionOffsets = [-12, 0, 12];
+            const item = {
+                instanceId: `item-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                assetId: asset.id,
+                x: Math.max(12, Math.min(88, 50 + positionOffsets[index % 3])),
+                y: Math.max(16, Math.min(84, 48 + ((index % 4) - 1.5) * 9)),
+                size: 20,
+            };
+            state.items.push(item);
+            state.selectedItemId = item.instanceId;
+            renderSceneItems();
+        }
+
+        function deleteSelectedItem() {
+            if (!state.selectedItemId) return;
+            state.items = state.items.filter((item) => item.instanceId !== state.selectedItemId);
+            state.selectedItemId = null;
+            renderSceneItems();
+        }
+
+        function clamp(value, min, max) {
+            return Math.max(min, Math.min(max, value));
         }
 
         if (new URLSearchParams(window.location.search).get('new') === '1') form.reset();
         if (!dreamDate.value) dreamDate.value = localDateValue();
         characterCount.textContent = dreamText.value.length;
-        updateStyleSelection();
         dreamText.addEventListener('input', () => { characterCount.textContent = dreamText.value.length; });
-        styleInputs.forEach((input) => input.addEventListener('change', updateStyleSelection));
+
+        tabs.forEach((tab) => tab.addEventListener('click', () => chooseCategory(tab.dataset.category)));
+        assetGrid.addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-asset-id]');
+            if (!button) return;
+            const asset = ASSET_BY_ID.get(button.dataset.assetId);
+            if (!asset) return;
+            const category = ASSET_CATEGORIES.find((item) => item.id === state.category);
+            if (category.kind === 'background') {
+                state.backgroundId = asset.id;
+                renderAssets();
+                renderSceneItems();
+            } else {
+                addItem(asset);
+            }
+        });
+
+        sceneItems.addEventListener('pointerdown', (event) => {
+            const button = event.target.closest('.placed-item');
+            if (!button) return;
+            const item = state.items.find((candidate) => candidate.instanceId === button.dataset.itemId);
+            if (!item) return;
+            event.preventDefault();
+            state.selectedItemId = item.instanceId;
+            sceneItems.querySelectorAll('.placed-item').forEach((placed) => {
+                const selected = placed.dataset.itemId === state.selectedItemId;
+                placed.classList.toggle('is-selected', selected);
+                placed.setAttribute('aria-pressed', String(selected));
+            });
+            updateSelectedItemControls();
+            const bounds = sceneStage.getBoundingClientRect();
+            const itemCenterX = bounds.left + bounds.width * item.x / 100;
+            const itemCenterY = bounds.top + bounds.height * item.y / 100;
+            state.activeDrag = {
+                item,
+                button,
+                pointerId: event.pointerId,
+                offsetX: event.clientX - itemCenterX,
+                offsetY: event.clientY - itemCenterY,
+            };
+            sceneItems.setPointerCapture(event.pointerId);
+        });
+
+        sceneItems.addEventListener('pointermove', (event) => {
+            if (!state.activeDrag || state.activeDrag.pointerId !== event.pointerId) return;
+            const bounds = sceneStage.getBoundingClientRect();
+            state.activeDrag.item.x = clamp((event.clientX - state.activeDrag.offsetX - bounds.left) / bounds.width * 100, 4, 96);
+            state.activeDrag.item.y = clamp((event.clientY - state.activeDrag.offsetY - bounds.top) / bounds.height * 100, 5, 95);
+            applyItemPosition(state.activeDrag.button, state.activeDrag.item);
+        });
+
+        function stopDragging(event) {
+            if (!state.activeDrag || state.activeDrag.pointerId !== event.pointerId) return;
+            if (sceneItems.hasPointerCapture(event.pointerId)) sceneItems.releasePointerCapture(event.pointerId);
+            state.activeDrag = null;
+        }
+        sceneItems.addEventListener('pointerup', stopDragging);
+        sceneItems.addEventListener('pointercancel', stopDragging);
+
+        sceneItems.addEventListener('click', (event) => {
+            const button = event.target.closest('.placed-item');
+            if (!button) return;
+            state.selectedItemId = button.dataset.itemId;
+            sceneItems.querySelectorAll('.placed-item').forEach((placed) => {
+                const selected = placed.dataset.itemId === state.selectedItemId;
+                placed.classList.toggle('is-selected', selected);
+                placed.setAttribute('aria-pressed', String(selected));
+            });
+            updateSelectedItemControls();
+        });
+
+        sceneItems.addEventListener('keydown', (event) => {
+            const button = event.target.closest('.placed-item');
+            if (!button) return;
+            const item = state.items.find((candidate) => candidate.instanceId === button.dataset.itemId);
+            if (!item) return;
+            const step = event.shiftKey ? 5 : 1.5;
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+                event.preventDefault();
+                if (event.key === 'ArrowLeft') item.x = clamp(item.x - step, 4, 96);
+                if (event.key === 'ArrowRight') item.x = clamp(item.x + step, 4, 96);
+                if (event.key === 'ArrowUp') item.y = clamp(item.y - step, 5, 95);
+                if (event.key === 'ArrowDown') item.y = clamp(item.y + step, 5, 95);
+                applyItemPosition(button, item);
+            } else if (event.key === 'Delete' || event.key === 'Backspace') {
+                event.preventDefault();
+                state.selectedItemId = item.instanceId;
+                deleteSelectedItem();
+            }
+        });
+
+        sizeControl.addEventListener('input', () => {
+            const selected = state.items.find((item) => item.instanceId === state.selectedItemId);
+            if (!selected) return;
+            selected.size = Number(sizeControl.value);
+            sizeValue.textContent = `${selected.size}%`;
+            const button = sceneItems.querySelector(`[data-item-id="${selected.instanceId}"]`);
+            if (button) applyItemPosition(button, selected);
+        });
+        deleteItemButton.addEventListener('click', deleteSelectedItem);
+
+        chooseCategory('backgrounds');
+        renderSceneItems();
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -252,14 +524,14 @@
             createButton.disabled = true;
             createButton.classList.add('is-loading');
 
-            const style = new FormData(form).get('style');
             try {
-                const image = await postDreamImage(text, style);
-                const entry = createEntry(text, style, image, dreamDate.value);
+                const image = await composeScene(state.backgroundId, state.items);
+                const savedItems = state.items.map(({ instanceId, ...item }) => ({ ...item }));
+                const entry = createEntry(text, image, dreamDate.value, state.backgroundId, savedItems);
                 await setCurrentEntry(entry);
                 window.location.href = `result.html?id=${encodeURIComponent(entry.id)}`;
             } catch (error) {
-                errorMessage.textContent = error.message || '通信に失敗しました。時間をおいてもう一度お試しください。';
+                errorMessage.textContent = error.message || '絵をまとめられませんでした。もう一度お試しください。';
                 errorMessage.hidden = false;
             } finally {
                 loadingMessage.hidden = true;
@@ -274,10 +546,8 @@
         if (!resultSection) return;
 
         const missingEntry = document.getElementById('missingEntry');
-        const loadingMessage = document.getElementById('loadingMessage');
-        const errorMessage = document.getElementById('errorMessage');
         const saveButton = document.getElementById('saveButton');
-        const regenerateButton = document.getElementById('regenerateButton');
+        const downloadButton = document.getElementById('downloadButton');
         const savedMessage = document.getElementById('savedMessage');
         let currentEntry = null;
         let isSaved = false;
@@ -287,6 +557,9 @@
             document.getElementById('resultImage').src = entry.image;
             document.getElementById('resultDate').textContent = `夢を見た日：${formatDreamDate(entry)}`;
             document.getElementById('resultDream').textContent = `「${entry.dreamText}」`;
+            const extension = /^data:image\/svg\+xml/i.test(entry.image) ? 'svg' : (/^data:image\/png/i.test(entry.image) ? 'png' : 'jpg');
+            downloadButton.href = entry.image;
+            downloadButton.download = `ゆめの栞-${entry.dreamDate || 'dream'}.${extension}`;
             resultSection.hidden = false;
             missingEntry.hidden = true;
             saveButton.disabled = isSaved;
@@ -337,30 +610,6 @@
             }
         });
 
-        regenerateButton.addEventListener('click', async () => {
-            if (!currentEntry) return;
-            errorMessage.hidden = true;
-            loadingMessage.hidden = false;
-            regenerateButton.disabled = true;
-            saveButton.disabled = true;
-            try {
-                const image = await postDreamImage(currentEntry.dreamText, currentEntry.style);
-                const dreamDate = currentEntry.dreamDate ?? localDateValue(new Date(currentEntry.createdAt));
-                const entry = createEntry(currentEntry.dreamText, currentEntry.style, image, dreamDate);
-                await setCurrentEntry(entry);
-                isSaved = false;
-                window.history.replaceState(null, '', `result.html?id=${encodeURIComponent(entry.id)}`);
-                renderEntry(entry);
-            } catch (error) {
-                errorMessage.textContent = error.message || '通信に失敗しました。時間をおいてもう一度お試しください。';
-                errorMessage.hidden = false;
-                saveButton.disabled = isSaved;
-            } finally {
-                loadingMessage.hidden = true;
-                regenerateButton.disabled = false;
-            }
-        });
-
         loadEntry();
     }
 
@@ -370,7 +619,7 @@
 
         const image = document.createElement('img');
         image.src = entry.image;
-        image.alt = '夢をもとに作った絵';
+        image.alt = '夢の絵';
         image.loading = 'lazy';
 
         const details = document.createElement('div');

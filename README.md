@@ -1,6 +1,6 @@
 # ゆめの栞 — 夢を絵にする日記
 
-見た夢を文章で入力すると、夢のキーワードと画風からブラウザー内でSVGイラストを作るWebアプリです。夢の文章や絵はこのブラウザーのIndexedDBに保存できます。夢の文章は外部サービスへ送信されず、APIキーも不要です。
+夢の文章を入力し、用意された背景やイラスト素材を自由に並べて夢の絵を作るWebアプリです。夢の文章と完成した絵は、このブラウザーのIndexedDBに保存できます。夢日記は外部APIやAPIキーを使いません。
 
 ## 夢のアプリを起動する
 
@@ -10,11 +10,13 @@
    python3 -m http.server 8080 --directory public
    ```
 
-起動後、`http://localhost:8080` を開きます。旅行プランナー、クイズ、汎用APIを使う場合は、下のNode.jsサーバー設定も利用できます。
+起動後、`http://localhost:8080` を開きます。画像素材は7カテゴリーに合計66種類あります。背景は `public/assets/backgrounds/`、人物は `public/assets/people/`、動物や小物などは `public/assets/stickers/` にあり、記録は同じブラウザー内に保存されます。
+
+旅行プランナーと汎用APIは夢日記とは別の機能です。これらを使う場合は、下のNode.jsサーバー設定を参照してください。
 
 旅行プランナーは `/travel.html`、クイズは `/quiz.html` から開けます。
 
-## Generic Web API
+## Optional: Generic Web API
 
 このプロジェクトには、`prompt.md` を編集して LLM アプリを作る汎用 API も含まれています。
 
@@ -28,13 +30,13 @@
 
 ## Quick Start
 
-### 1. Installation
+### 1. Installation (Generic Web API only)
 
 ```bash
 npm install
 ```
 
-### 2. Environment Setup
+### 2. Environment Setup (Generic Web API only)
 
 Copy `.env.example` to `.env.local` and set your API key:
 

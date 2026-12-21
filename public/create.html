@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#171525">
-    <meta name="description" content="覚えている夢を言葉にして、イラストにしてみましょう。">
+    <meta name="description" content="夢の言葉とお気に入りの素材で、自分だけの夢の絵を作りましょう。">
     <title>夢を書く — ゆめの栞</title>
     <link rel="stylesheet" href="dream.css">
     <script src="dream-app.js" defer></script>
@@ -21,16 +21,24 @@
 
         <main class="subpage create-page">
             <div class="page-intro">
-                <p class="eyebrow">WRITE A DREAM</p>
-                <h1>どんな夢を見た？</h1>
-                <p>思い出せるところだけで大丈夫。色や気持ちも書いてみて。</p>
+                <p class="eyebrow">MAKE A DREAM PICTURE</p>
+                <h1>夢のかけらを並べよう</h1>
+                <p>背景を選んで、好きな素材を置くだけ。ドラッグして動かせます。</p>
             </div>
 
-            <section class="creator" aria-label="夢の入力">
+            <section class="creator" aria-label="夢の入力と絵づくり">
                 <form id="dreamFormElement">
+                    <div class="creator-heading">
+                        <span class="section-number" aria-hidden="true">01</span>
+                        <div>
+                            <p class="eyebrow">WRITE A DREAM</p>
+                            <h2>夢のことを教えてね</h2>
+                        </div>
+                    </div>
+
                     <label class="visually-hidden" for="dreamText">見た夢の内容</label>
                     <div class="textarea-wrap">
-                        <textarea id="dreamText" name="dreamText" rows="5" minlength="1" maxlength="2000" placeholder="例：夜の海の上を走る電車に乗っていた。窓の外には大きな月が見えて、隣の席には昔飼っていた猫がいた。怖いような、なつかしいような気持ちだった。" required></textarea>
+                        <textarea id="dreamText" name="dreamText" rows="4" minlength="1" maxlength="2000" placeholder="例：夜の海の上を走る電車に乗っていた。窓の外には大きな月が見えて、隣には猫がいた。" required></textarea>
                         <div class="textarea-footer">
                             <span class="write-hint"><span aria-hidden="true">✧</span> 夢は断片的でも、そのままでも。</span>
                             <span class="character-count"><span id="characterCount">0</span> / 2000</span>
@@ -38,57 +46,74 @@
                     </div>
 
                     <div class="dream-date-field">
-                        <label for="dreamDate">夢を見た日 <span>（任意・初期値は今日）</span></label>
+                        <label for="dreamDate">夢を見た日 <span>（初期値は今日）</span></label>
                         <input id="dreamDate" name="dreamDate" type="date">
                     </div>
 
-                    <div class="style-heading">
-                        <div>
-                            <p class="eyebrow">CHOOSE YOUR MOOD</p>
-                            <h2>絵のタッチ</h2>
+                    <div class="editor-heading">
+                        <div class="creator-heading">
+                            <span class="section-number" aria-hidden="true">02</span>
+                            <div>
+                                <p class="eyebrow">PICK &amp; PLACE</p>
+                                <h2>背景と素材を選ぼう</h2>
+                            </div>
                         </div>
-                        <span class="optional-label">好きな雰囲気を選べます</span>
+                        <p class="editor-tip">素材をタップして追加。絵の中でドラッグして移動できます。</p>
                     </div>
-                    <fieldset class="style-options">
-                        <legend class="visually-hidden">絵のタッチを選ぶ</legend>
-                        <label class="style-option selected">
-                            <input type="radio" name="style" value="storybook" checked>
-                            <span class="style-swatch swatch-storybook" aria-hidden="true"><i></i></span>
-                            <span class="style-name">絵本のような</span>
-                            <span class="style-caption">やわらかく、あたたかい</span>
-                        </label>
-                        <label class="style-option">
-                            <input type="radio" name="style" value="cinematic">
-                            <span class="style-swatch swatch-cinematic" aria-hidden="true"><i></i></span>
-                            <span class="style-name">映画のワンシーン</span>
-                            <span class="style-caption">光と影のある風景</span>
-                        </label>
-                        <label class="style-option">
-                            <input type="radio" name="style" value="watercolor">
-                            <span class="style-swatch swatch-watercolor" aria-hidden="true"><i></i></span>
-                            <span class="style-name">水彩画のような</span>
-                            <span class="style-caption">にじむ色、淡い輪郭</span>
-                        </label>
-                        <label class="style-option">
-                            <input type="radio" name="style" value="collage">
-                            <span class="style-swatch swatch-collage" aria-hidden="true"><i></i></span>
-                            <span class="style-name">不思議なコラージュ</span>
-                            <span class="style-caption">自由でちょっと奇妙</span>
-                        </label>
-                    </fieldset>
+
+                    <div class="dream-editor">
+                        <section class="asset-panel" aria-label="画像素材">
+                            <div class="category-tabs" role="tablist" aria-label="素材のカテゴリー">
+                                <button class="category-tab is-active" type="button" role="tab" aria-selected="true" data-category="backgrounds">背景 <span class="category-count">10</span></button>
+                                <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="people">人 <span class="category-count">6</span></button>
+                                <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="animals">動物 <span class="category-count">10</span></button>
+                                <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="foods">食べ物 <span class="category-count">10</span></button>
+                                <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="vehicles">乗り物 <span class="category-count">10</span></button>
+                                <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="objects">小物 <span class="category-count">10</span></button>
+                                <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="other">その他 <span class="category-count">10</span></button>
+                            </div>
+                            <p class="asset-instruction" id="assetInstruction">背景を選ぶと、絵の下地が変わります。</p>
+                            <div class="asset-grid" id="assetGrid" role="tabpanel" aria-label="背景の一覧"></div>
+                        </section>
+
+                        <section class="scene-panel" aria-label="夢の絵の作業エリア">
+                            <div class="scene-heading">
+                                <div>
+                                    <p class="eyebrow">YOUR LITTLE SCENE</p>
+                                    <h3>夢の絵</h3>
+                                </div>
+                                <span class="scene-count" id="sceneCount">素材 0こ</span>
+                            </div>
+                            <div class="scene-stage" id="sceneStage" aria-label="素材を配置する場所">
+                                <img class="scene-background" id="sceneBackground" alt="選択した背景">
+                                <div class="scene-items" id="sceneItems"></div>
+                                <p class="scene-empty-note" id="sceneEmptyNote">素材の一覧から選んでね<br><span>選んだ素材はここに追加されます</span></p>
+                            </div>
+                            <div class="item-controls" aria-label="選択した素材の操作">
+                                <div class="selected-item-name" id="selectedItemName">素材を選ぶと大きさを変えられます</div>
+                                <label class="size-control" for="itemSize">
+                                    <span>大きさ</span>
+                                    <input id="itemSize" type="range" min="8" max="48" value="20" disabled>
+                                    <output id="itemSizeValue" for="itemSize">—</output>
+                                </label>
+                                <button class="delete-item-button" id="deleteItemButton" type="button" disabled>選んだ素材を削除</button>
+                            </div>
+                            <p class="keyboard-hint">素材を選んで、矢印キーで少しずつ移動することもできます。</p>
+                        </section>
+                    </div>
 
                     <button class="create-button" id="createButton" type="submit">
                         <span class="button-sparkle" aria-hidden="true">✧</span>
-                        <span>この夢を絵にする</span>
+                        <span>この絵をプレビューする</span>
                         <span class="button-arrow" aria-hidden="true">→</span>
                     </button>
-                    <p class="privacy-note"><span aria-hidden="true">⌂</span> 夢の文章は外部に送信されません。イラストと記録はこの端末のブラウザー内に保存されます。</p>
+                    <p class="privacy-note"><span aria-hidden="true">⌂</span> 夢の文章と絵は、この端末のブラウザー内に保存されます。外部APIやAPIキーは使いません。</p>
                 </form>
             </section>
 
             <p class="loading-message" id="loadingMessage" role="status" aria-live="polite" hidden>
                 <span class="loading-orb" aria-hidden="true"></span>
-                <span><strong>夢の景色を描いています…</strong><small>少しだけお待ちください</small></span>
+                <span><strong>夢の絵をまとめています…</strong><small>もう少しでできあがりです</small></span>
             </p>
             <p class="error-message" id="errorMessage" role="alert" hidden></p>
             <a class="subpage-back" href="index.html">← ホームに戻る</a>

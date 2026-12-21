@@ -21,21 +21,15 @@
 
         <main class="subpage result-page">
             <div class="page-intro result-intro">
-                <p class="eyebrow">YOUR DREAM, IN PICTURES</p>
+                <p class="eyebrow">YOUR DREAM COLLAGE</p>
                 <h1>夢のかけら</h1>
-                <p>夢の景色を、ここに残しました。</p>
+                <p>言葉と素材で作った夢の絵です。</p>
             </div>
-
-            <p class="loading-message result-loading" id="loadingMessage" role="status" aria-live="polite" hidden>
-                <span class="loading-orb" aria-hidden="true"></span>
-                <span><strong>夢の景色を描いています…</strong><small>少しだけお待ちください</small></span>
-            </p>
-            <p class="error-message" id="errorMessage" role="alert" hidden></p>
 
             <section class="result-section" id="resultSection" aria-labelledby="resultTitle" hidden>
                 <div class="result-layout">
                     <div class="result-image-wrap">
-                        <img id="resultImage" alt="入力した夢をもとに生成したイラスト">
+                        <img id="resultImage" alt="素材を配置して作った夢の絵">
                         <span class="image-corner image-corner-tl" aria-hidden="true"></span>
                         <span class="image-corner image-corner-br" aria-hidden="true"></span>
                         <span class="image-mark" aria-hidden="true">✳</span>
@@ -47,7 +41,7 @@
                         <blockquote id="resultDream"></blockquote>
                         <div class="result-actions">
                             <button class="save-button" id="saveButton" type="button"><span aria-hidden="true">＋</span> 夢の画集にしまう</button>
-                            <button class="regenerate-button" id="regenerateButton" type="button">この夢をもう一度描く <span aria-hidden="true">↗</span></button>
+                            <a class="download-image-link" id="downloadButton" href="#" download>絵を画像として保存 <span aria-hidden="true">↓</span></a>
                         </div>
                         <p class="saved-message" id="savedMessage" role="status" hidden>画集にしまいました。あとからいつでも見返せます。</p>
                     </div>
